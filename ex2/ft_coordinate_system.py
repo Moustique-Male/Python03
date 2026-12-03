@@ -6,30 +6,30 @@ import math
 def get_player_pos() -> tuple[float, float, float]:
     raw: str = input("Enter new coordinates as floats in format 'x,y,z': ")
     try:
-        parts: list[str] = raw.split(",")
-        if len(parts) != 3:
-            raise ValueError
+        x, y, z = raw.split(",")
     except ValueError:
-        print("Invalid syntax")
+        print("Invalid syntax: expected exactly three coordinates")
         return get_player_pos()
-    coordinates: list[float] = []
+
     try:
-        for p in parts:
-            coordinates += [float(p)]
+        coordinates: tuple[float, float, float] = (
+            float(x), float(y), float(z)
+        )
     except ValueError:
-        for p in parts:
+        for p in (x, y, z):
             try:
                 float(p)
             except ValueError as e:
                 print(f"Error on parameter '{p}': {e}")
         return get_player_pos()
-    return (coordinates[0], coordinates[1], coordinates[2])
+
+    return coordinates
 
 
 def get_center_pos(f_coordinates: tuple[float, float, float],
                    s_coordinates: tuple[float, float, float]) -> float:
-    return math.sqrt(
-                    (s_coordinates[0] - f_coordinates[0]) ** 2
+    return math.sqrt((
+                    s_coordinates[0] - f_coordinates[0]) ** 2
                     + (s_coordinates[1] - f_coordinates[1]) ** 2
                     + (s_coordinates[2] - f_coordinates[2]) ** 2)
 
