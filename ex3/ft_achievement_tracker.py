@@ -26,19 +26,19 @@ def main() -> None:
     for name in players:
         all_distinct = set.union(all_distinct, players[name])
         common = set.intersection(common, players[name])
-    print(f"\nAll distinct achievement: {all_distinct}")
-    print(f"\n Common achievements: {common}")
+    print(f"\nAll distinct achievements: {all_distinct}")
+    print(f"\nCommon achievements: {common}")
     for name in players:
         others: set[str] = set()
         for other in players:
             if other != name:
                 others = set.union(others, players[other])
         only = set.difference(players[name], others)
-        print(f"Only {name} has {only}")
+        print(f"Only {name} has: {only}")
     print()
     for name in players:
         missing = set.difference(set(achievements), players[name])
-        print(f"{name} is missing {missing}")
+        print(f"{name} is missing: {missing}")
 
 
 if __name__ == "__main__":

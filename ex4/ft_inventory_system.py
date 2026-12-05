@@ -54,6 +54,9 @@ def min_max(inventory: dict[str, int]) -> tuple[str, int, str, int]:
 
 def main() -> None:
     print("=== Inventory System Analysis ===")
+    if len(sys.argv) < 2:
+        print("The bag is empty, please... RTFM!")
+        return
     inventory: dict[str, int] = get_items()
     items: list[str] = list(inventory.keys())
     quantities: list[int] = list(inventory.values())
